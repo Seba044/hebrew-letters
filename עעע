@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>לומדים אותיות - סיבא אלנעאמי</title>
+
+<style>
+
+body{
+font-family: Arial;
+direction: rtl;
+text-align: center;
+background: linear-gradient(#a8e6ff,#ffffff);
+}
+
+h1{
+color:#ff4d6d;
+}
+
+.letters{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:white;
+border-radius:15px;
+margin:10px;
+padding:15px;
+width:120px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.1);
+}
+
+.letter{
+font-size:45px;
+}
+
+img{
+width:70px;
+height:70px;
+}
+
+.game{
+margin-top:40px;
+background:#fff3cd;
+padding:20px;
+border-radius:15px;
+display:inline-block;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function speak(letter){
+let msg = new SpeechSynthesisUtterance(letter);
+msg.lang="he-IL";
+speechSynthesis.speak(msg);
+}
+
+let letters = ["א","ב","ג","ד","ה"];
+let answer;
+
+function startGame(){
+answer = letters[Math.floor(Math.random()*letters.length)];
+document.getElementById("question").innerHTML =
+"מצא את האות: " + answer;
+}
+
+function guess(letter){
+if(letter==answer){
+alert("כל הכבוד 🎉");
+startGame();
+}else{
+alert("נסה שוב 🙂");
+}
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>לומדים אותיות בעברית</h1>
+<h3>מאת: סיבא אלנעאמי</h3>
+
+<div class="letters">
+
+<div class="card" onclick="speak('א')">
+<div class="letter">א</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Lion_waiting_in_Namibia.jpg">
+<p>אריה</p>
+</div>
+
+<div class="card" onclick="speak('ב')">
+<div class="letter">ב</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/House.jpg">
+<p>בית</p>
+</div>
+
+<div class="card" onclick="speak('ג')">
+<div class="letter">ג</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Camel.jpg">
+<p>גמל</p>
+</div>
+
+<div class="card" onclick="speak('ד')">
+<div class="letter">ד</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Door.jpg">
+<p>דלת</p>
+</div>
+
+<div class="card" onclick="speak('ה')">
+<div class="letter">ה</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Mountain.jpg">
+<p>הר</p>
+</div>
+
+</div>
+
+<div class="game">
+
+<h2>משחק אותיות</h2>
+<p id="question">לחץ להתחיל</p>
+
+<button onclick="startGame()">התחל משחק</button>
+
+<br><br>
+
+<button onclick="guess('א')">א</button>
+<button onclick="guess('ב')">ב</button>
+<button onclick="guess('ג')">ג</button>
+<button onclick="guess('ד')">ד</button>
+<button onclick="guess('ה')">ה</button>
+
+</div>
+
+</body>
+</html>
