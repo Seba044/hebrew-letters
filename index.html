@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>לומדים אותיות</title>
+
+<style>
+body{
+font-family: Arial;
+direction: rtl;
+text-align:center;
+background:#e6f7ff;
+}
+
+h1{
+color:#ff4081;
+}
+
+.letters{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:white;
+border-radius:15px;
+margin:10px;
+padding:20px;
+width:100px;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+cursor:pointer;
+}
+
+.letter{
+font-size:40px;
+}
+
+</style>
+
+<script>
+function speak(letter){
+let msg = new SpeechSynthesisUtterance(letter);
+msg.lang="he-IL";
+speechSynthesis.speak(msg);
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>לומדים אותיות בעברית</h1>
+<h3>מאת: סיבא אלנעאמי</h3>
+
+<div class="letters">
+
+<div class="card" onclick="speak('א')"><div class="letter">א</div></div>
+<div class="card" onclick="speak('ב')"><div class="letter">ב</div></div>
+<div class="card" onclick="speak('ג')"><div class="letter">ג</div></div>
+<div class="card" onclick="speak('ד')"><div class="letter">ד</div></div>
+<div class="card" onclick="speak('ה')"><div class="letter">ה</div></div>
+
+</div>
+
+</body>
+</html>
